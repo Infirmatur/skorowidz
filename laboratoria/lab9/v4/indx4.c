@@ -19,6 +19,8 @@ main( int argc, char **argv ) {
 
   zainicjuj_skorowidz( argc, argv, &skorowidz);
 
+  wektor_t *w = wektor_tworz();
+
   if( skorowidz.ile_slow == 0 ) {
     fprintf( stderr, "%s: błąd: proszę podać słowa do wyszukiwania\n", argv[0] );
     return EXIT_FAILURE;
@@ -34,11 +36,11 @@ main( int argc, char **argv ) {
     nr_linii++;
     for( i= 0; i < skorowidz.ile_slow; i++ )
       if( strstr( buf, skorowidz.slowa[i] ) != NULL ) {
-        dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii );
+        dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii, w );
       }
   }
 
-  wypisz_skorowidz( &skorowidz );
+  wypisz_skorowidz( &skorowidz, w );
 
   return EXIT_SUCCESS;
 }

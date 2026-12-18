@@ -1,21 +1,30 @@
 #include "list.h"
 #include <stdlib.h>
+wektor_t *wektor_tworz () { //zobaczymy czy nie lepiej bedzie jak bedzie zwracal wektor_t
+	wektor_t *w = malloc (sizeof w);
+	w->rozmiar = 0;
+	w->pojemnosc = 4;
+	w->dane = malloc (4 * sizeof w->dane);
+	return w;
+}
 
-list_t dodaj_do_listy( list_t l, int n ) {
-  // dopisuje nowy element na koniec listy l
-  // nowy element przechowuje n (jego nmbr == n)
-        if( l == NULL ) {
-                list_t nw= malloc( sizeof *nw );
-                nw->nmbr= n;
-                nw->next= NULL;
-                return nw;
-        } else {
-                list_t tmp= l;
-                while( tmp->next != NULL )
-                        tmp= tmp->next;
-                tmp->next= malloc( sizeof * (tmp->next) );
-                tmp->next->nmbr= n;
-                tmp->next->next= NULL;
-                return l;
-        }
+int wektor_dodaj(wektor_t *w, int n) { //mam watpliwosci czy int na pewno tutaj zadziala. w poprzedniej wersji ta funkcja zwracala list_t
+	
+	if (w->rozmiar == w->pojemnosc) {
+		w->dane = realloc (w->dane, 2 * sizeof (w->dane[0]));
+		if (w->dane == NULL)
+			return -1;
+		w->pojemnosc *= 2*(w->pojemnosc);
+	}
+	
+		w->dane[w->rozmiar] = n;
+		w->rozmiar++;
+		return n;
+}
+        
+
+void wektor_zwolnij (wektor_t *w) {
+	for (int i = w->pojemnosc; i >= 0; i--) {
+		free(w->dane + i);
+	}
 }
