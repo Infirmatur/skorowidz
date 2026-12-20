@@ -15,12 +15,14 @@ wektor_t *wektor_tworz () {
 }
 
 int wektor_dodaj(wektor_t *w, int n) { //funkcja zwraca -1 gdy zabraknie pamieci na stercie. trzeba to osbsluzyc
-	
+	if (w == NULL)
+		return -1;
+
 	if (w->rozmiar == w->pojemnosc) {
-		w->dane = realloc (w->dane, 2 * sizeof (w->dane));
+		w->pojemnosc *= 2;
+		w->dane = realloc (w->dane, w->pojemnosc * sizeof (w->dane)); //niby gemini sugerowal cos innego ale imo powinno byc git
 		if (w->dane == NULL)
 			return -1;
-		w->pojemnosc *= 2;
 	}
 	
 		w->dane[w->rozmiar] = n;

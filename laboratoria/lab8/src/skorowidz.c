@@ -1,7 +1,7 @@
 #include "skorowidz.h"
 #include <stdlib.h>
 #include <stdio.h>
-
+//gdzies jest wyciek pamieci !!!
 void zainicjuj_skorowidz( int argc, char **argv, skorowidz_t * skorowidz ) {
         int i;
         skorowidz->ile_slow= argc-2; //jesli nie podasz argumentow to program sie zapetla 2 komentarze dalej
@@ -11,7 +11,7 @@ void zainicjuj_skorowidz( int argc, char **argv, skorowidz_t * skorowidz ) {
   for( i= 2; i < argc; i++ ) {
     skorowidz->slowa[i-2]= argv[i];
     skorowidz->licznik[i-2]= 0;
-    skorowidz->linie[i-2] = 0;//wczesniej bylo skorowidz->linie[i-2] = NULL, teraz mozliwe ze niepotrzebne
+    skorowidz->linie[i-2] = 0;//wczesniej bylo skorowidz->linie[i-2] = NULL, teraz mozliwe ze niepotrzebne.
   }
 }
 
