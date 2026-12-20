@@ -1,10 +1,16 @@
 #include "wektor.h"
 #include <stdlib.h>
 wektor_t *wektor_tworz () { 
-	wektor_t *w = malloc (sizeof w);
+	wektor_t *w = malloc (sizeof (*w));
+	if (w == NULL) 
+		return NULL; //trzeba obsluzyc ten przypadek
 	w->rozmiar = 0;
 	w->pojemnosc = 4;
-	w->dane = malloc (4 * sizeof w->dane);
+	w->dane = malloc (4 * sizeof (*w->dane));
+	if (w->dane == NULL) {
+		free (w);
+		return NULL; //podobnie jak ten
+	}
 	return w;
 }
 
