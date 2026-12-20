@@ -4,11 +4,11 @@
 
 #include "wektor.h"
 #include "skorowidz.h"
+#include "pomocnicze.h"
 
 #define BUFSIZE 8192   // zakładamy, że linie będą krótsze niż 8kB
 
-int
-main( int argc, char **argv ) {
+int main( int argc, char **argv ) {
   int i;
   int nr_linii;
   char buf[BUFSIZE];
@@ -32,13 +32,16 @@ main( int argc, char **argv ) {
   }
 
   nr_linii= 0;
-  while( fgets( buf, BUFSIZE, in ) != NULL ) {
+ 
+while( fgets( buf, BUFSIZE, in ) != NULL ) 
+{
     nr_linii++;
     for( i= 0; i < skorowidz.ile_slow; i++ )
-      if( strstr( buf, skorowidz.slowa[i] ) != NULL ) {
-        dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii, w );
-      }
-  }
+      if(jest_slowo( buf, skorowidz.slowa[i]))
+	{
+        	dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii, w );
+    	}
+}
 
   wypisz_skorowidz( &skorowidz, w );
 
