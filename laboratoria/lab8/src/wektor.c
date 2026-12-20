@@ -1,6 +1,7 @@
 #include "wektor.h"
 #include <stdlib.h>
-wektor_t *wektor_tworz () { 
+
+wektor_t *wektor_tworz (void) { 
 	wektor_t *w = malloc (sizeof (*w));
 	if (w == NULL) 
 		return NULL; //trzeba obsluzyc ten przypadek
@@ -20,7 +21,7 @@ int wektor_dodaj(wektor_t *w, int n) { //funkcja zwraca -1 gdy zabraknie pamieci
 
 	if (w->rozmiar == w->pojemnosc) {
 		w->pojemnosc *= 2;
-		w->dane = realloc (w->dane, w->pojemnosc * sizeof (w->dane)); //niby gemini sugerowal cos innego ale imo powinno byc git
+		w->dane = realloc (w->dane, w->pojemnosc * sizeof (*w->dane));
 		if (w->dane == NULL)
 			return -1;
 	}
@@ -31,7 +32,7 @@ int wektor_dodaj(wektor_t *w, int n) { //funkcja zwraca -1 gdy zabraknie pamieci
 }
         
 
-void wektor_zwolnij (wektor_t *w) { //Segmentation fault :(
+void wektor_zwolnij (wektor_t *w) { 
 	if (w == NULL) {
 		return;
 	}

@@ -1,6 +1,5 @@
 #include <stdio.h> // wiadomo po co
 #include <stdlib.h>
-#include <string.h> // strstr
 
 #include "wektor.h"
 #include "skorowidz.h"
@@ -17,20 +16,17 @@ int main( int argc, char **argv ) {
 
   skorowidz_t skorowidz;
 
-  zainicjuj_skorowidz( argc, argv, &skorowidz);
-
-  wektor_t *w = wektor_tworz();
-
-  if( skorowidz.ile_slow == 0 ) {
-    fprintf( stderr, "%s: błąd: proszę podać słowa do wyszukiwania\n", argv[0] );
-    return EXIT_FAILURE;
-  }
 
   if( in == NULL ) {
     fprintf( stderr, "%s: błąd: nie mogę czytać pliku %s\n", argv[0], argv[1] );
     return EXIT_FAILURE;
   }
+  zainicjuj_skorowidz(argc, argv, &skorowidz);
 
+  if( skorowidz.ile_slow == 0 ) {
+    fprintf( stderr, "%s: błąd: proszę podać słowa do wyszukiwania\n", argv[0] );
+    return EXIT_FAILURE;
+  }
   nr_linii= 0;
  
 while( fgets( buf, BUFSIZE, in ) != NULL ) 
@@ -39,13 +35,12 @@ while( fgets( buf, BUFSIZE, in ) != NULL )
     for( i= 0; i < skorowidz.ile_slow; i++ )
       if(jest_slowo( buf, skorowidz.slowa[i]))
 	{
-        	dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii, w );
+        	dodaj_pozycje_skorowidza( &skorowidz, i, nr_linii );
     	}
 }
 
-  wypisz_skorowidz( &skorowidz, w );
-
-  wektor_zwolnij (w);
+  wypisz_skorowidz( &skorowidz);
+  zwolnij_skorowidz( &skorowidz );	
 
   return EXIT_SUCCESS;
 }
