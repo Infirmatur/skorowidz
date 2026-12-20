@@ -25,13 +25,13 @@ void wypisz_skorowidz( skorowidz_t *skorowidz, wektor_t *w ) {
 
   for( i= 0; i < skorowidz->ile_slow; i++ ) {//poniewaz ile_slow = -1, program sie zapetla
     if( skorowidz->licznik[i] > 0 ) {
-      printf( "słowo \"%s\" wystąpiło w liniach:", skorowidz->slowa[i] );
-      printf( "\n" );
+      printf( "słowo \"%s\" wystąpiło w liniach: ", skorowidz->slowa[i] );
       for (j = 0; j < w->rozmiar; j++) {
-	      printf ("%d\n", w->dane[j]);
+	      printf ("%d ", w->dane[j]);
       }
     } else {
       printf( "nie napotkano słowa \"%s\"\n", skorowidz->slowa[i] );
     }
+    printf ("\n");
   }
 }
