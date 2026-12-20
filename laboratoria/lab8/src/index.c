@@ -42,5 +42,7 @@ main( int argc, char **argv ) {
 
   wypisz_skorowidz( &skorowidz, w );
 
+  wektor_zwolnij (w);
+
   return EXIT_SUCCESS;
 }
